@@ -1,0 +1,785 @@
+/* ==========================================================================
+   DISEÑO DE SISTEMA - VARIABLES Y ESTILOS GLOBALES
+   ========================================================================== */
+:root {
+    --font-primary: 'Outfit', sans-serif;
+    
+    /* Paleta de Colores (Minimalista, Oscura, adaptada a RAC Logo) */
+    --bg-app: #08080a;          /* Negro mate profundo */
+    --bg-panel: #111113;        /* Carbón plano */
+    --bg-card: #161619;         /* Gris oscuro minimalista */
+    --bg-card-hover: #222225;   /* Gris medio para hover */
+    --border-color: rgba(255, 255, 255, 0.05);
+    --border-color-glow: rgba(230, 92, 0, 0.25);
+    
+    /* Colores de Texto */
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;  /* Gris zinc */
+    --text-muted: #52525b;      /* Gris zinc oscuro */
+    
+    /* Acentos (Naranja RAC #e65c00) */
+    --accent: #e65c00;
+    --accent-glow: rgba(230, 92, 0, 0.15);
+    
+    /* Categorías - Colores Semánticos muy discretos */
+    --color-edu: #a1a1aa;
+    --color-mon: #a1a1aa;
+    --color-tur: #a1a1aa;
+    --color-trans: #a1a1aa;
+    --color-dep: #a1a1aa;
+    
+    /* Sombras y Efectos Minimalistas (Sin excesos) */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --glass-blur: blur(8px);
+    
+    /* Transiciones */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reseteo y Configuraciones Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   ESTRUCTURA PRINCIPAL DE LA APLICACIÓN (RESPONSIVE GRID)
+   ========================================================================== */
+.app-container {
+    display: grid;
+    grid-template-rows: 65px 1fr 50px; /* Reducido para mayor minimalismo */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========================================================================
+   7. PANEL SUPERIOR (HEADER)
+   ========================================================================== */
+.app-header {
+    grid-row: 1;
+    background-color: var(--bg-panel);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+    z-index: 1000;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text h1 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+}
+
+.sub-logo {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    font-weight: 400;
+}
+
+/* Widgets Informativos Minimalistas */
+.header-widget {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0;
+    transition: var(--transition-fast);
+}
+
+.header-widget:hover {
+    background: transparent;
+}
+
+.widget-icon {
+    font-size: 1rem;
+}
+
+.widget-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Alinear a la derecha para un look limpio */
+}
+
+.widget-label {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.widget-value {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.widget-value.highlight {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   CUERPO PRINCIPAL (BARRA LATERAL Y MAPA)
+   ========================================================================== */
+.app-body {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Barra Lateral (Sidebar) */
+.app-sidebar {
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.sidebar-header p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+/* Buscador */
+.search-container {
+    margin: 1rem 1.25rem 0.5rem 1.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+#search-input {
+    width: 100%;
+    padding: 0.6rem 0.75rem 0.6rem 2.2rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+}
+
+#search-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.clear-search-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Lista de Ubicaciones (Tarjetas) */
+.locations-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Estilización del Scrollbar */
+.locations-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.locations-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.locations-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+}
+
+.locations-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Estilo de Tarjetas Individuales (Minimalistas) */
+.location-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.location-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.location-card.active {
+    background-color: rgba(230, 92, 0, 0.03);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-emoji {
+    font-size: 1.25rem;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-badge {
+    font-size: 0.6rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+}
+
+/* Colores de badges de categoría - Muy sutiles y desaturados */
+.badge-edu { border-color: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+.badge-mon { border-color: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+.badge-tur { border-color: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+.badge-trans { border-color: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+.badge-dep { border-color: rgba(255, 255, 255, 0.12); color: var(--text-secondary); }
+
+.card-description {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 0.4rem;
+}
+
+.card-coords {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.card-sound-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    transition: var(--transition-fast);
+}
+
+.card-sound-btn:hover {
+    background: rgba(230, 92, 0, 0.1);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   ÁREA DEL MAPA LEAFLET Y CONTROLES PERSONALIZADOS
+   ========================================================================== */
+.map-section {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background-color: var(--bg-app);
+}
+
+/* Sobrescribir estilos por defecto de Leaflet para integrarlo con la estética */
+.leaflet-bar {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-sm) !important;
+    border-radius: 4px !important;
+    overflow: hidden;
+}
+
+.leaflet-bar a {
+    background-color: var(--bg-card) !important;
+    color: var(--text-secondary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: var(--transition-fast) !important;
+}
+
+.leaflet-bar a:hover {
+    background-color: var(--bg-card-hover) !important;
+    color: var(--accent) !important;
+}
+
+/* Botón flotante para Volver al Centro (Minimalista y adaptado al Logo) */
+.map-floating-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(18, 18, 20, 0.9);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 2px 8px var(--accent-glow);
+    transition: var(--transition-fast);
+}
+
+.map-floating-btn:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(230, 92, 0, 0.35);
+}
+
+.map-floating-btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   ESTILOS DE POPUPS LEAFLET (DISEÑO PREMIUM & GLASSMORPHISM)
+   ========================================================================== */
+/* ==========================================================================
+   ESTILOS DE POPUPS LEAFLET (DISEÑO MINIMALISTA)
+   ========================================================================== */
+.custom-popup .leaflet-popup-content-wrapper {
+    background: rgba(18, 18, 20, 0.96) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--accent) !important;
+    color: var(--text-primary) !important;
+    border-radius: 4px !important;
+    padding: 2px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+    animation: popupFadeIn 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.custom-popup .leaflet-popup-tip {
+    background: rgba(18, 18, 20, 0.96) !important;
+    border-left: 1px solid var(--accent) !important;
+    border-bottom: 1px solid var(--accent) !important;
+}
+
+.custom-popup .leaflet-popup-close-button {
+    color: var(--text-muted) !important;
+    padding: 6px !important;
+    font-size: 14px !important;
+    transition: var(--transition-fast) !important;
+}
+
+.custom-popup .leaflet-popup-close-button:hover {
+    color: var(--text-primary) !important;
+}
+
+/* Contenido interno del popup */
+.popup-content {
+    padding: 0.4rem;
+    min-width: 180px;
+    max-width: 220px;
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.3rem;
+}
+
+.popup-emoji {
+    font-size: 1.2rem;
+}
+
+.popup-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+}
+
+.popup-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-category {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.popup-sound-hint {
+    font-size: 0.6rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+/* ==========================================================================
+   8. LEYENDA INFORMATIVA (FOOTER)
+   ========================================================================== */
+.app-footer {
+    grid-row: 3;
+    background-color: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+    z-index: 1000;
+    font-size: 0.75rem;
+}
+
+.legend-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.legend-title {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.legend-items {
+    display: flex;
+    gap: 0.85rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--text-secondary);
+}
+
+.legend-badge {
+    font-size: 0.75rem;
+}
+
+.footer-instructions p {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ANIMACIONES PERSONALIZADAS
+   ========================================================================== */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Efecto de marcador Leaflet activo */
+.pulse-icon-class {
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    animation: markerPulse 1.5s infinite;
+}
+
+@keyframes markerPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+/* Mensaje de no resultados */
+.no-results {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN (CELULAR Y ESCRITORIO)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .app-body {
+        grid-template-columns: 320px 1fr;
+    }
+    .legend-items {
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-rows: auto auto 1fr auto;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+    
+    .app-header {
+        grid-row: 1;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem;
+        height: auto;
+        text-align: center;
+    }
+    
+    .header-logo {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .datetime-widget, .stats-widget {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .app-body {
+        grid-row: 3;
+        grid-template-columns: 1fr;
+        grid-template-rows: 400px auto; /* El mapa arriba con altura fija y la lista abajo */
+        height: auto;
+        overflow: visible;
+    }
+    
+    .map-section {
+        grid-row: 1;
+        height: 400px;
+    }
+    
+    .app-sidebar {
+        grid-row: 2;
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    
+    .locations-list {
+        overflow-y: visible;
+        max-height: none;
+        padding-bottom: 2rem;
+    }
+    
+    .app-footer {
+        grid-row: 4;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem;
+        height: auto;
+        text-align: center;
+    }
+    
+    .legend-container {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .legend-items {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .map-floating-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   ESTILOS DE MARCADORES PERSONALIZADOS (Pines de Emoji con Brillo)
+   ========================================================================== */
+.custom-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.marker-pin {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% 50% 50% 0;
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -17px 0 0 -17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111113 !important;
+    border: 2px solid var(--accent) !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5), 0 0 8px var(--accent-glow) !important;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.marker-pin:hover {
+    transform: rotate(-45deg) scale(1.15);
+    border-color: #ff751a !important; /* Naranja más brillante en hover */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(230, 92, 0, 0.4) !important;
+    z-index: 99999 !important;
+}
+
+.marker-emoji {
+    transform: rotate(45deg);
+    font-size: 1.05rem;
+    user-select: none;
+}
+
+/* Animación de rebote (bounce) al seleccionar */
+.marker-bounce {
+    animation: markerBounce 0.4s ease-out 1 alternate;
+}
+
+@keyframes markerBounce {
+    0% {
+        transform: rotate(-45deg) scale(1) translateY(0);
+    }
+    50% {
+        transform: rotate(-45deg) scale(1.2) translateY(-10px);
+    }
+    100% {
+        transform: rotate(-45deg) scale(1) translateY(0);
+    }
+}
+

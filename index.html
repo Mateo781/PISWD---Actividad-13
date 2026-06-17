@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buenos Aires GeoMedia Mashup - Mapa Interactivo</title>
+    
+    <!-- Meta tags de SEO -->
+    <meta name="description" content="Dashboard interactivo y mashup multimedia de Buenos Aires con mapa de Leaflet.js, sonidos dinámicos y base de datos de puntos de interés.">
+    <meta name="keywords" content="Leaflet, OpenStreetMap, Buenos Aires, Argentina, Mashup Multimedia, Web Audio API, Proyecto de Sitios Web Dinámicos">
+    <meta name="author" content="Estudiante Avanzado - Proyecto de Implementación de Sitios Web Dinámicos">
+    
+    <!-- Fuentes Google Fonts (Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS desde CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+          
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor Principal de la App -->
+    <div class="app-container">
+        
+        <!-- 7. Panel Superior (Header) -->
+        <header class="app-header" id="app-header-id">
+            <div class="header-logo">
+                <img src="logo rac (1).png" alt="RAC Logo" class="logo-img" id="logo-rac-img">
+                <div class="logo-text">
+                    <h1>GeoMedia Buenos Aires</h1>
+                    <span class="sub-logo">Proyecto de Sitios Web Dinámicos</span>
+                </div>
+            </div>
+            
+            <!-- Widget de Fecha en Tiempo Real -->
+            <div class="header-widget datetime-widget" id="datetime-widget-id">
+                <span class="widget-icon">🕒</span>
+                <div class="widget-info">
+                    <span class="widget-label">Fecha y Hora Actual</span>
+                    <span class="widget-value" id="current-datetime">Cargando fecha...</span>
+                </div>
+            </div>
+            
+            <!-- Contador Visual de Ubicaciones -->
+            <div class="header-widget stats-widget" id="stats-widget-id">
+                <span class="widget-icon">📍</span>
+                <div class="widget-info">
+                    <span class="widget-label">Base de Datos</span>
+                    <span class="widget-value highlight" id="location-counter">0 Ubicaciones</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cuerpo Principal -->
+        <main class="app-body">
+            
+            <!-- Barra Lateral (Sidebar) -->
+            <aside class="app-sidebar" id="app-sidebar-id">
+                <div class="sidebar-header">
+                    <h2>Puntos de Interés</h2>
+                    <p>Explora y reproduce los sonidos interactivos de cada locación.</p>
+                </div>
+                
+                <!-- Buscador Dinámico -->
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Buscar por nombre o categoría..." autocomplete="off">
+                    <button class="clear-search-btn" id="clear-search" style="display: none;">&times;</button>
+                </div>
+
+                <!-- Lista de Tarjetas (Ubicaciones) -->
+                <div class="locations-list" id="locations-list-container">
+                    <!-- Se genera dinámicamente con JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Contenedor del Mapa Leaflet -->
+            <section class="map-section" id="map-section-id">
+                <div id="map"></div>
+                
+                <!-- Botón flotante para Volver al Centro -->
+                <button class="map-floating-btn" id="recenter-map-btn" title="Volver al Centro del Mapa">
+                    <span class="btn-icon">🎯</span>
+                    <span class="btn-text">Volver al Centro</span>
+                </button>
+            </section>
+            
+        </main>
+
+        <!-- 8. Leyenda Informativa (Footer) -->
+        <footer class="app-footer" id="app-footer-id">
+            <div class="legend-container">
+                <span class="legend-title">Categorías y Simbología:</span>
+                <div class="legend-items">
+                    <span class="legend-item"><span class="legend-badge badge-edu">🏫</span> Educación / Técnica</span>
+                    <span class="legend-item"><span class="legend-badge badge-mon">🗽</span> Monumentos</span>
+                    <span class="legend-item"><span class="legend-badge badge-tur">Bridge</span> Turismo y Recreación</span>
+                    <span class="legend-item"><span class="legend-badge badge-trans">✈️</span> Transporte / Aeropuertos</span>
+                    <span class="legend-item"><span class="legend-badge badge-dep">⚽</span> Deportes / Estadios</span>
+                </div>
+            </div>
+            <div class="footer-instructions">
+                <p>🔊 <strong>Mashup Multimedia:</strong> Haz clic en cualquier marcador o tarjeta para volar al destino y reproducir su firma sonora digital.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Leaflet JS desde CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+            
+    <!-- Código Lógico Principal -->
+    <script src="script.js"></script>
+</body>
+</html>
